@@ -1,0 +1,105 @@
+@font-face{font-family:Titre;src:url(../assets/titre.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Texte;src:url(../assets/texte-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Texte;src:url(../assets/texte-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--nuit:#0b1140;--bleu:#1f2a93;--rouge:#c8102e;--or:#f0c27b;--neige:#f7f8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse 120% 70rem at 70% 0,var(--bleu),var(--nuit) 70%) var(--nuit) no-repeat;color:var(--neige);font:400 1.0625rem/1.65 Texte,system-ui,sans-serif;overflow-x:hidden}
+body.ferme{overflow:hidden}
+#neige{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+h1,h2,.signature{font-family:Titre,cursive;font-weight:700;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(3.6rem,11vw,7.5rem);text-shadow:0 0 32px rgba(240,194,123,.45)}
+h2{font-size:clamp(2rem,5vw,3rem)}
+section{max-width:1120px;margin:0 auto;padding:4rem 1.25rem}
+.accueil{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem}
+.annonce{max-width:30rem;font-size:1.2rem;margin:1.25rem 0 .75rem}
+.signature{font-size:2rem;color:var(--or)}
+.attente{margin:2rem 0 1.5rem}
+#compteur{display:flex;gap:.75rem;list-style:none;margin-top:.5rem}
+#compteur li{min-width:5.5rem;padding:.6rem .5rem;text-align:center;border:1px solid rgba(240,194,123,.5);border-radius:3rem 3rem .6rem .6rem}
+#compteur b{display:block;font-size:2rem;font-variant-numeric:tabular-nums;line-height:1.2}
+#compteur span{font-size:.85rem}
+.sapin svg{display:block;width:100%;height:min(78vh,40rem);overflow:visible}
+.bouton{display:inline-block;background:var(--rouge);color:#fff;border:2px solid var(--rouge);border-radius:2rem;padding:.75rem 1.6rem;font:700 1rem Texte,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.bouton:hover{filter:brightness(1.15)}
+.bouton.clair{background:transparent;border-color:var(--neige)}
+:focus-visible{outline:3px solid var(--or);outline-offset:4px}
+.son{position:fixed;right:1rem;bottom:1rem;z-index:40;background:var(--nuit);color:var(--neige);border:1px solid var(--or);border-radius:2rem;padding:.55rem 1rem;font:700 .9rem Texte,system-ui,sans-serif;cursor:pointer}
+
+/* trace lumineux du sapin */
+.trace{stroke-dasharray:1;stroke-dashoffset:0}
+.joue .trace{animation:tracer 4s ease-in-out both}
+.joue #m-base .trace{animation-delay:3.6s;animation-duration:1.4s}
+.joue .pot,.joue .etoile,.joue #guirlande{animation:paraitre 1s 4.4s both}
+.etoile{filter:drop-shadow(0 0 10px var(--or))}
+#guirlande circle{animation:briller 2s ease-in-out infinite alternate}
+@keyframes tracer{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes paraitre{from{opacity:0}}
+@keyframes briller{to{opacity:.35}}
+
+/* cadeau */
+.ouverture{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:1.5rem;text-align:center;background:radial-gradient(circle at 50% 45%,var(--bleu),var(--nuit) 70%);transition:opacity .6s .5s,visibility 0s 1.1s}
+#cadeau{background:none;border:0;cursor:pointer;width:min(20rem,65vw,48vh)}
+#cadeau img{display:block;width:100%;height:auto;filter:drop-shadow(0 1.5rem 2rem rgba(0,0,0,.45));animation:flotter 3s ease-in-out infinite}
+#cadeau:hover img{animation:secouer .6s ease-in-out infinite}
+.ouverture.parti{opacity:0;visibility:hidden}
+.ouverture.parti #cadeau img{animation:eclater .9s forwards}
+@keyframes flotter{50%{transform:translateY(-14px)}}
+@keyframes secouer{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes eclater{40%{transform:scale(.85) rotate(-6deg)}to{transform:scale(1.8);opacity:0}}
+
+/* boules de Noel */
+.famille{text-align:center}
+.boules{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 1.5rem;margin-top:1rem;border-top:3px solid var(--or)}
+.boules li{display:flex;flex-direction:column;align-items:center}
+.boules li::before{content:"";width:2px;height:2.5rem;background:var(--or)}
+.boules li:nth-child(even)::before{height:4.5rem}
+.boules button{position:relative;width:9rem;height:9rem;border-radius:50%;border:0;cursor:pointer;color:#fff;font:700 1rem/1.35 Texte,system-ui,sans-serif;background:radial-gradient(circle at 32% 28%,#ff6b7d,var(--rouge) 45%,#6d0717);box-shadow:0 1rem 1.5rem rgba(0,0,0,.35);transform-origin:50% -2.5rem}
+.boules li:nth-child(even) button{background:radial-gradient(circle at 32% 28%,#2f9a6d,#0f6b47 45%,#05331f)}
+.boules button::before{content:"";position:absolute;top:-.55rem;left:calc(50% - .8rem);width:1.6rem;height:.8rem;border-radius:.2rem;background:var(--or)}
+.boules button:hover,.boules button[aria-pressed="true"]{animation:balancer 1s ease-in-out}
+.boules button[aria-pressed="true"]{box-shadow:0 0 0 4px var(--or),0 0 2rem var(--or)}
+@keyframes balancer{25%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}}
+.message{min-height:5rem;max-width:34rem;margin:2rem auto 0;font:700 1.8rem/1.3 Titre,cursive;color:var(--or)}
+
+/* carte de voeux */
+.envoyer{max-width:42rem}
+.envoyer h2{text-align:center;margin-bottom:1.5rem}
+form{background:var(--neige);color:var(--nuit);border-radius:1rem;border-top:.8rem solid var(--rouge);padding:1.75rem}
+label{display:block;font-weight:700;margin-bottom:.3rem}
+input{width:100%;font:inherit;padding:.65rem .9rem;margin-bottom:1.1rem;border:2px solid #b9bedf;border-radius:.5rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+form .clair{color:var(--bleu);border-color:var(--bleu)}
+#etat{margin-top:.75rem;min-height:1.65em}
+footer{text-align:center;padding:2rem 1.25rem 5rem}
+footer img{width:13rem;height:auto;background:var(--neige);border-radius:1rem;padding:.75rem}
+footer p{margin-top:.75rem}
+
+@media(max-width:800px){
+  .accueil{grid-template-columns:1fr;text-align:center;padding-top:1.5rem}
+  .sapin{order:-1}
+  .sapin svg{height:min(46svh,26rem)}
+  .annonce{margin-inline:auto}
+  #compteur{justify-content:center}
+}
+@media(max-width:420px){
+  .boules{gap:.75rem}
+  .boules button{width:8rem;height:8rem}
+  #compteur li{min-width:4.8rem}
+  .actions .bouton{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before{animation:none!important;transition:none!important}
+}
+
+@media(min-width:601px) and (max-width:900px){
+  .boules{gap:1rem}
+  .boules button{width:8rem;height:8rem}
+}
+@media(max-width:600px){
+  .son{width:2.75rem;height:2.75rem;padding:0;font-size:0;opacity:.9}
+  .son::after{content:"♪";font-size:1.4rem}
+  .son[aria-pressed="false"]::after{text-decoration:line-through}
+}
